@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestionnaire Notes & Courses</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+  <header>
+    <h1>Gestionnaire Notes & Courses</h1>
+    <button id="themeBtn">
+      <i class="fas fa-sun icon-sun"></i>
+      <i class="fas fa-moon icon-moon"></i>
+    </button>
+  </header>
+
+  <section id="notesSection">
+    <h2>Notes</h2>
+    <div class="input-group">
+      <input type="text" id="noteInput" placeholder="Ajouter une note...">
+      <select id="notePriority">
+        <option value="faible">Faible</option>
+        <option value="moyenne">Moyenne</option>
+        <option value="elevee">Elevee</option>
+      </select>
+      <select id="noteCategory">
+        <option value="travail">Travail</option>
+        <option value="personnel">Personnel</option>
+        <option value="autre">Autre</option>
+      </select>
+      <input type="date" id="noteDate">
+      <button id="addNoteBtn">Ajouter</button>
+    </div>
+    <div class="search-box">
+      <input type="text" id="noteSearch" placeholder="Rechercher une note...">
+    </div>
+    <div class="filter-buttons">
+      <button onclick="filterNotes('all')">Toutes</button>
+      <button onclick="filterNotes('active')">En cours</button>
+      <button onclick="filterNotes('done')">Terminees</button>
+    </div>
+    <ul id="notesContainer"></ul>
+    <p id="notesCount" class="count"></p>
+    <button id="deleteDoneNotesBtn">Supprimer terminees</button>
+  </section>
+
+  <section id="shoppingSection">
+    <h2>Liste de Courses</h2>
+    <div class="input-group">
+      <input type="text" id="shoppingInput" placeholder="Ajouter un article...">
+      <button id="addShoppingBtn">Ajouter</button>
+    </div>
+    <div class="search-box">
+      <input type="text" id="shoppingSearch" placeholder="Rechercher un article...">
+    </div>
+    <div class="filter-buttons">
+      <button onclick="filterShopping('all')">Tous</button>
+      <button onclick="filterShopping('active')">A acheter</button>
+      <button onclick="filterShopping('done')">Achetes</button>
+    </div>
+    <ul id="shoppingContainer"></ul>
+    <p id="shoppingCount" class="count"></p>
+    <button id="deleteDoneShoppingBtn">Supprimer achetes</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
